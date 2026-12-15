@@ -1,0 +1,14 @@
+competition:
+  name: store-sales-time-series-forecasting
+
+paths:
+  raw_data: data/raw
+
+expected_files:
+  - train.csv
+  - test.csv
+  - stores.csv
+  - oil.csv
+  - holidays_events.csv
+  - transactions.csv
+  - sample_submission.csv
