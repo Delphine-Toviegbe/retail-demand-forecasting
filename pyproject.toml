@@ -14,6 +14,7 @@ dependencies = [
 
 [project.scripts]
 demand-forecasting = "demand_forecasting:main"
+download-data = "demand_forecasting.data.download:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
