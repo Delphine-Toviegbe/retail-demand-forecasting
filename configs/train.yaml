@@ -1,0 +1,59 @@
+# Training data
+train_start: "2015-08-01"
+excluded_periods:
+  - start: "2016-04-16"  # 2016 earthquake
+    end: "2016-05-16"
+
+# Forecast
+horizon: 16
+inactive_after_days: 28  # forecast zero for series without sales in this window
+history_days: 120  # history kept with the model to compute features
+
+fresh_families:
+  - BREAD/BAKERY
+  - DAIRY
+  - DELI
+  - EGGS
+  - MEATS
+  - POULTRY
+  - PREPARED FOODS
+  - PRODUCE
+  - SEAFOOD
+
+paths:
+  artifacts: artifacts
+
+mlflow:
+  experiment: demand-forecasting
+  database: mlflow.db
+  artifacts: mlruns
+
+lightgbm:
+  num_boost_round: 3000
+  early_stopping_rounds: 100
+  params:
+    objective: regression
+    learning_rate: 0.05
+    num_leaves: 255
+    min_data_in_leaf: 100
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    lambda_l2: 1.0
+    seed: 42
+    verbose: -1
+
+xgboost:
+  num_boost_round: 3000
+  early_stopping_rounds: 100
+  params:
+    objective: reg:squarederror
+    eta: 0.05
+    max_depth: 10
+    min_child_weight: 100
+    subsample: 0.8
+    colsample_bytree: 0.8
+    lambda: 1.0
+    tree_method: hist
+    max_cat_to_onehot: 1
+    seed: 42

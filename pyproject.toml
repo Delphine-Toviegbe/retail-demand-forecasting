@@ -6,8 +6,10 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "kaggle>=2.2.5",
+    "lightgbm>=4.7.0",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
+    "pyarrow>=21,<27",
     "pyyaml>=6.0.4",
     "six>=1.17.0",  # workaround: kaggle imports six without declaring it
 ]
@@ -15,6 +17,7 @@ dependencies = [
 [project.scripts]
 demand-forecasting = "demand_forecasting:main"
 download-data = "demand_forecasting.data.download:main"
+train-model = "demand_forecasting.models.train:main"
 
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14.0"]
@@ -31,6 +34,10 @@ eda = [
     "matplotlib>=3.11.2",
     "nbconvert>=7.18.0",
     "seaborn>=0.13.2",
+]
+train = [
+    "mlflow>=3",
+    "xgboost>=3.5.0",
 ]
 
 

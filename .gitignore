@@ -227,3 +227,8 @@ __marimo__/
 # Kaggle credentials
 kaggle.json
 access_token
+
+# Model training outputs
+/artifacts/
+/mlruns/
+mlflow.db
