@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Test
+        run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t demand-forecasting .
+
+      - name: Check that the API starts
+        run: |
+          docker run -d --name api -p 8000:8000 demand-forecasting
+          sleep 10
+          docker logs api
+          # No model is mounted, so the API must answer 503 on /health.
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/health)" = "503"
