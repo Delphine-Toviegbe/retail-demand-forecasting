@@ -1,7 +1,7 @@
 [project]
 name = "demand-forecasting"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end retail demand forecasting: features, LightGBM, MLflow, FastAPI and Docker"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
