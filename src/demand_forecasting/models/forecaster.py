@@ -60,6 +60,8 @@ class Forecaster:
     @classmethod
     def load(cls, folder: Path) -> "Forecaster":
         folder = Path(folder)
+        if not (folder / MODEL_FILE).is_file():
+            raise FileNotFoundError(f"No model found in {folder}")
         booster = lgb.Booster(model_file=str(folder / MODEL_FILE))
         metadata = json.loads((folder / METADATA_FILE).read_text(encoding="utf-8"))
         tables = {

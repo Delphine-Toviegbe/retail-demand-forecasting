@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.4",
     "kaggle>=2.2.5",
     "lightgbm>=4.7.0",
     "numpy>=2.5.5",
@@ -12,6 +13,7 @@ dependencies = [
     "pyarrow>=21,<27",
     "pyyaml>=6.0.4",
     "six>=1.17.0",  # workaround: kaggle imports six without declaring it
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
@@ -25,6 +27,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "ipykernel>=7.4.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
@@ -57,3 +60,6 @@ select = [
     "B",   # Détection de bugs fréquents
     "UP",  # Modernisation de la syntaxe Python
 ]
+
+[tool.uv]
+default-groups = ["dev", "train"]

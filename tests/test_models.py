@@ -1,67 +1,15 @@
-import lightgbm as lgb
 import numpy as np
 import pandas as pd
 import pytest
 
 from demand_forecasting.features.build import (
-    CATEGORICAL_FEATURES,
-    FEATURES,
     build_features,
 )
 from demand_forecasting.models import baselines
 from demand_forecasting.models.forecaster import Forecaster, inactive_series
 from demand_forecasting.models.metrics import rmsle, wape
 from demand_forecasting.models.train import training_mask
-from tests.test_features import NO_HOLIDAYS, OIL, STORES
-
-LAST_DATE = pd.Timestamp("2017-04-10")
-
-
-@pytest.fixture
-def history():
-    dates = pd.date_range("2017-01-01", LAST_DATE)
-    rng = np.random.default_rng(0)
-    rows = [
-        {
-            "date": date,
-            "store_nbr": store,
-            "family": family,
-            "sales": 0.0 if family == "BOOKS" else float(rng.integers(5, 50)),
-            "onpromotion": 0,
-        }
-        for date in dates
-        for store in (1, 2)
-        for family in ("BOOKS", "DAIRY", "PRODUCE")
-    ]
-    return pd.DataFrame(rows)
-
-
-@pytest.fixture
-def forecaster(history):
-    features = build_features(history, STORES, NO_HOLIDAYS, OIL).dropna(
-        subset=["sales_lag_42"]
-    )
-    booster = lgb.train(
-        {"objective": "regression", "verbose": -1, "min_data_in_leaf": 5},
-        lgb.Dataset(features[FEATURES], np.log1p(features["sales"])),
-        num_boost_round=5,
-    )
-    metadata = {
-        "last_date": str(LAST_DATE.date()),
-        "horizon": 16,
-        "inactive_days": 28,
-        "categories": {
-            column: [str(value) for value in features[column].cat.categories]
-            for column in CATEGORICAL_FEATURES
-        },
-    }
-    tables = {
-        "history": history,
-        "stores": STORES,
-        "holidays": NO_HOLIDAYS,
-        "oil": OIL,
-    }
-    return Forecaster(booster, metadata, tables)
+from tests.conftest import LAST_DATE, NO_HOLIDAYS, OIL, STORES
 
 
 def requests_for(dates, store=1, family="DAIRY"):

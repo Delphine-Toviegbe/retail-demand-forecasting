@@ -9,22 +9,7 @@ from demand_forecasting.features.build import (
     holiday_flags,
     make_panel,
 )
-
-STORES = pd.DataFrame(
-    {
-        "store_nbr": [1, 2],
-        "city": ["Quito", "Guayaquil"],
-        "state": ["Pichincha", "Guayas"],
-        "type": ["A", "B"],
-        "cluster": [1, 2],
-    }
-)
-OIL = pd.DataFrame(
-    {"date": pd.date_range("2017-01-01", periods=120), "dcoilwtico": 50.0}
-)
-NO_HOLIDAYS = pd.DataFrame(
-    columns=["date", "type", "locale", "locale_name", "description", "transferred"]
-).astype({"date": "datetime64[ns]", "transferred": bool})
+from tests.conftest import NO_HOLIDAYS, OIL, STORES
 
 
 @pytest.fixture
